@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# YouTube Playlist Downloader
-# Author: https://github.com/Linuxmaster14
+# YouTube Playlist Downloader To MP3
+# Original Author: https://github.com/Linuxmaster14
+# This fork only download and converts videos to mp3 just to make music or audio playlists.
 # Uses yt-dlp to download playlists organized by channel name
 
 # Configuration
-COOKIES_FILE="./cookies.txt"
 PLAYLISTS_FILE="./playlists.txt"
 VIDEOS_FILE="./videos.txt"
 
@@ -14,16 +14,6 @@ RED='\033[0;31m'
 GREEN='\033[0;32m'
 YELLOW='\033[1;33m'
 NC='\033[0m' # No Color
-
-# Check if cookies file exists
-if [[ ! -f "$COOKIES_FILE" ]]; then
-    echo -e "${RED}Error: Cookies file not found at $COOKIES_FILE${NC}"
-    echo "Please provide a valid cookies.txt file"
-    exit 1
-fi
-
-# Resolve absolute path for cookies file to avoid issues when changing directories
-COOKIES_FILE=$(realpath "$COOKIES_FILE")
 
 # Check if at least one input file exists
 if [[ ! -f "$PLAYLISTS_FILE" && ! -f "$VIDEOS_FILE" ]]; then
@@ -75,11 +65,13 @@ download_content() {
         
         # Download the content
         yt-dlp \
-            --cookies "$COOKIES_FILE" \
-            -f "bv*+ba/b" \
-            --merge-output-format mp4 \
-            --no-force-overwrites \
-            -o "$output_template" \
+        	-x \
+		--audio-format mp3 \
+		--audio-quality 0 \
+		--embed-thumbnail \
+		--add-metadata \
+		--no-force-overwrites \
+		-o "$output_template" \
             "$url"
         
         # Return to original directory

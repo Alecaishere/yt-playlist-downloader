@@ -55,11 +55,11 @@ Place your `cookies.txt` file in the same directory.
 ```
 ChannelName/
 ├── PlaylistTitle/
-│   ├── video1.mp4
-│   └── video2.mp4
+│   ├── song1.mp3
+│   └── song2.mp3
 └── Videos/
-    ├── individual-video1.mp4
-    └── individual-video2.mp4
+    ├── individual-audio1.mp3
+    └── individual-audio2.mp3
 ```
 
 ## Configuration
