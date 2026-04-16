@@ -66,6 +66,4 @@ ChannelName/
 
 You can customize the script by editing the variables at the top of `download_playlists.sh`.
 
-## License
-
-MIT
+## Forked from https://github.com/Linuxmaster14/yt-playlist-downloader
