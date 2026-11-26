@@ -66,7 +66,7 @@ download_content() {
         # Download the content
         yt-dlp \
         	-x \
-		--audio-format mp3 \
+		--audio-format best \
 		--audio-quality 0 \
 		--embed-thumbnail \
 		--add-metadata \
